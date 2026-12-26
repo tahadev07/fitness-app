@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Eczar:wght@400..800&family=Grenze:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --background-primary: #ffffff;
+  --background-secondary: #f8fafc;
+  --background-muted: #e2e8f0;
+
+  --color-primary: #0f172a;
+  --color-secondary: #475569;
+  --color-link: #2563eb;
+  --color-link-transparent: rgba(37, 99, 235, 0.1);
+
+  --border-primary: #cbd5e1;
+  --border-secondary: #94a3b8;
+  --border-highlight: #2563eb;
+
+  --gradient-start: #2563eb;
+  --gradient-end: #0ea5e9;
+
+  --border-radius-small: 0.5rem;
+  --border-radius-large: 0.75rem;
+
+  --padding-small: 0.5rem;
+  --padding-large: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: var(--background-primary);
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Eczar', Georgia, serif;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-secondary); }
+
+p {
+  color: var(--color-primary);
+}
+
+small {
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+
+a {
+  color: var(--color-link);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+.card {
+  background: var(--background-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--border-radius-large);
+  padding: var(--padding-large);
+}
+
+button,
+.card-button {
+  background: var(--background-primary);
+  color: var(--color-primary);
+  border: 1.5px solid var(--border-primary);
+  border-radius: var(--border-radius-small);
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  width: fit-content;
+  box-shadow: 2px 2px 0 0 var(--border-primary);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+button:hover:not(:disabled),
+.card-button:hover:not(:disabled) {
+  border-color: var(--color-link);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--color-link);
+}
+
+button:active:not(:disabled),
+.card-button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--color-link);
+}
+
+button:disabled,
+.card-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+input {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  background: var(--background-primary);
+  color: var(--color-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--border-radius-small);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+input:focus {
+  border-color: var(--color-link);
+}
+
+input:disabled {
+  background: var(--background-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
